@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NadiTenang — Asisten Relaksasi & Terapi Pasien Mandiri</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Segoe UI",Roboto,Arial,sans-serif}
+body{background:#eaf5f7;color:#1e293b;min-height:100vh;display:flex;flex-direction:column}
+header{background:#f7fbfc;padding:16px 36px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.brand-icon{width:44px;height:44px;border-radius:12px;background:#e0f5f4;color:#14b8a6;display:grid;place-items:center;font-size:20px;font-weight:700}
+.brand-title{font-size:21px;font-weight:700;color:#15809d;line-height:1.2}.brand-sub{font-size:12.5px;color:#3898aa}
+.ambient-pill{background:#f1f7f9;border:1px solid #e2eef2;border-radius:16px;padding:9px 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:#64748b}
+.icon-btn{width:32px;height:32px;border-radius:50%;border:none;background:transparent;color:#3898aa;cursor:pointer;display:grid;place-items:center;font-size:16px}
+.icon-btn:hover,.icon-btn.active{background:#1493b8;color:white}.audio-status{font-size:12px;color:#0f766e;font-weight:600;min-width:65px}
+.music-select{max-width:220px;padding:7px 9px;border-radius:9px;border:1px solid #dbe5ea;background:white;color:#334155}
+main{width:100%;padding:20px 36px 32px;flex:1}
+.hero{background:linear-gradient(90deg,#16a394 0%,#0ea5b7 52%,#0284c7 100%);color:white;padding:30px 34px;border-radius:20px;margin-bottom:20px;position:relative;overflow:hidden;box-shadow:0 8px 24px #0ea5b729}
+.hero h1{font-size:27px;margin-bottom:10px}.hero p{font-size:14.5px;line-height:1.6;max-width:820px}
+.tabs-bar{background:white;border-radius:18px;padding:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px;box-shadow:0 4px 16px #0f172a0a}
+.tab-btn{padding:14px 16px;border-radius:12px;border:0;background:transparent;font-size:14.5px;font-weight:600;color:#334155;cursor:pointer}
+.tab-btn:hover{background:#f0f9ff;color:#0284c7}.tab-btn.active{background:#0ea5e9;color:white;box-shadow:0 6px 16px #0ea5e93f}
+.grid-main{display:grid;grid-template-columns:420px 1fr;gap:22px;align-items:stretch;width:100%}
+.card{background:white;border-radius:20px;padding:26px;box-shadow:0 6px 20px #0f172a08;width:100%}
+.section-title{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700;color:#15809d;margin-bottom:14px}
+.section-icon{width:34px;height:34px;border-radius:10px;background:#e6f7f2;color:#10b981;display:grid;place-items:center}
+.step-label{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#475569;margin-bottom:6px}
+.step-hint{font-size:13.5px;color:#64748b;line-height:1.55;margin-bottom:16px}
+.words{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+.word-btn,.dur-btn{padding:11px 12px;border-radius:11px;border:1px solid #e2e8f0;background:white;font-size:13.5px;font-weight:600;color:#334155;cursor:pointer}
+.word-btn.active,.dur-btn.active{background:#10a394;border-color:#10a394;color:white}
+.custom-input{width:100%;padding:11px 14px;border-radius:11px;border:1px solid #e2e8f0;background:#f8fafc;font-size:13.5px;color:#1e293b;margin-bottom:20px;outline:none}
+.durations{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.steps{background:#eef8fc;border-radius:14px;padding:16px;font-size:13px;color:#334155;line-height:1.6}.steps strong{display:block;color:#0369a1;margin-bottom:6px}.steps ol{padding-left:18px}
+.start-box{min-height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:36px 28px}
+.breath-circle{width:148px;height:148px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4fd1c5 0%,#10a394 65%,#0d8c7f 100%);color:white;display:grid;place-items:center;font-size:16px;font-weight:700;margin:14px 0 20px;box-shadow:0 14px 32px #10a39440;transition:transform 4s ease-in-out,box-shadow .5s}
+.breath-circle.idle-smile{width:96px;height:96px;background:#e3f6f4;color:#10a394;font-size:40px;box-shadow:none}
+.breath-circle.inhale{transform:scale(1.18)}.breath-circle.exhale{transform:scale(.92)}
+#muscleStage,#breathStage{display:none;width:100%;max-width:560px}#breathStage{flex-direction:column;align-items:center}
+.focus-sub{display:none;font-size:14px;color:#64748b;margin-bottom:6px}.focus-sub strong{color:#10a394;font-style:italic}
+.timer-text{display:none;font-size:40px;font-weight:700;color:#0d9488;line-height:1.15;margin-bottom:4px}
+.muscle-title{font-size:22px;font-weight:700;color:#10a394;margin-bottom:18px}
+.muscle-box{background:#eefaf4;border:1px solid #c6f0db;border-radius:14px;padding:18px 22px;text-align:left;margin-bottom:18px}
+.muscle-box strong{display:block;font-size:14px;color:#15803d;margin-bottom:10px}.muscle-box ul{padding-left:18px;font-size:13.5px;line-height:1.75}
+.muscle-note,.breath-caption{font-size:13.5px;color:#64748b;margin-bottom:20px}
+.start-box h2{font-size:22px;margin-bottom:10px}.intro-desc{font-size:14px;color:#64748b;max-width:480px;line-height:1.6;margin-bottom:24px}
+.btn-start,.btn-stop,.btn-reset,.btn-clear,.btn-super{border:0;border-radius:12px;padding:12px 24px;font-size:14px;font-weight:600;cursor:pointer}
+.btn-start{background:#10a394;color:white}.btn-stop{background:#ef4444;color:white}
+#bubbleView,#sandView,#benefitsView{display:none}
+.controls-box{background:#f3f9fb;border:1px solid #e2eef2;border-radius:16px;padding:18px;margin-bottom:18px}
+.score-row,.color-row{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#334155;margin-bottom:16px}
+.score-value{font-size:20px;font-weight:700;color:#1493b8}
+.color-row input{width:36px;height:28px;border:1px solid #cbd5e1;border-radius:6px}
+.slider-group{margin-bottom:14px}.slider-group:last-child{margin-bottom:0}.slider-group label{display:block;font-size:13px;color:#475569;margin-bottom:6px}.slider-group input{width:100%;accent-color:#1493b8}
+.bubble-actions{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}.btn-reset,.btn-clear{width:100%;background:#f8fafc;border:1px solid #e2e8f0;color:#334155}.btn-super{background:#e0f2fe;color:#0284c7}
+.canvas-wrapper{background:#0b1628;border-radius:22px;min-height:520px;position:relative;overflow:hidden;box-shadow:0 8px 24px #0b162829}
+.canvas-wrapper canvas{width:100%;height:100%;display:block;cursor:crosshair}#bubbleCanvas{cursor:pointer}
+.canvas-hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:#0f172ab8;color:#e2e8f0;padding:7px 16px;border-radius:999px;font-size:12.5px;pointer-events:none;white-space:nowrap}
+.benefits-heading{display:flex;gap:10px;font-size:22px;font-weight:700;color:#15809d;margin-bottom:12px}
+.benefits-intro{font-size:14.5px;color:#475569;line-height:1.65;margin-bottom:22px}
+.benefits-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-bottom:22px}
+.benefit-box{border-radius:16px;padding:20px 22px;border:1px solid transparent}.benefit-box h3{font-size:16px;margin-bottom:8px}.benefit-box p{font-size:13.5px;line-height:1.6;color:#334155}
+.benefit-green{background:#eefaf3;border-color:#d1fae5}.benefit-blue{background:#eff7fd;border-color:#dbeafe}.benefit-purple{background:#f7f2fc;border-color:#ede9fe}.benefit-mint{background:#f0faf6;border-color:#ccfbf1}
+.quote-banner{background:#f3f9fb;border-left:4px solid #1493b8;border-radius:12px;padding:16px 20px;font-size:13.5px;font-style:italic;color:#475569;line-height:1.6}
+.quote-author{text-align:right;font-style:normal;font-weight:600;color:#334155;margin-top:6px}
+footer{background:#f7fbfc;border-top:1px solid #e2eef2;padding:16px 36px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:#64748b;flex-wrap:wrap;gap:10px}
+footer strong{color:#15809d}.footer-links{display:flex;gap:16px;color:#15809d;font-weight:600}
+@media(max-width:960px){.grid-main,.benefits-grid{grid-template-columns:1fr}.tabs-bar{grid-template-columns:repeat(2,1fr)}.canvas-wrapper{min-height:400px}}
+@media(max-width:600px){header,main,footer{padding-left:16px;padding-right:16px}.tabs-bar{grid-template-columns:1fr}.canvas-hint{white-space:normal;text-align:center;width:90%}.grid-main{grid-template-columns:1fr}.ambient-pill{width:100%}}
+/* RESPONSIVE UNTUK HP */
+@media screen and (max-width: 768px) {
+
+    body {
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 100%;
+        padding: 15px;
+        box-sizing: border-box;
+    }
+
+    header {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 12px;
+    }
+
+    header h1 {
+        font-size: 20px;
+    }
+
+    .durations {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .dur-btn {
+        flex: 1;
+        min-width: 65px;
+    }
+
+    button {
+        max-width: 100%;
+    }
+
+    img, video, canvas {
+        max-width: 100%;
+    }
+
+}
+
+/* RESPONSIVE UNTUK HP KECIL */
+@media screen and (max-width: 480px) {
+
+    header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    header h1 {
+        font-size: 18px;
+    }
+
+    .dur-btn {
+        font-size: 12px;
+        padding: 9px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="brand-icon">♡</div><div><div class="brand-title">NadiTenang</div><div class="brand-sub">Asisten Relaksasi &amp; Terapi Pasien Mandiri</div></div></div>
+  <div class="ambient-pill">
+    <span>🎵 Suara Latar:</span>
+    <select id="musicSelect" class="music-select" aria-label="Pilih musik">
+     <option value="meditasi">🧘 Meditation Music</option>
+
+<option value="piano-hujan">🌧️ Relaxing Piano &amp; Rain</option>
+
+<option value="calm-down">💚 Calm Down Music</option>
+
+<option value="morning-rain">🌧️ Morning Rain &amp; Birds</option>
+
+<option value="growing-quietly">🎹 Growing Quietly</option>
+
+<option value="winding-down-sleep">🌙 Winding Down Before Sleep</option>
+
+<option value="morning-light-forest">🌳 Morning Light Forest</option>
+    </select>
+    <button type="button" class="icon-btn" id="playMusicBtn" title="Putar">▶</button>
+    <button type="button" class="icon-btn" id="pauseMusicBtn" title="Jeda">Ⅱ</button>
+    <button type="button" class="icon-btn" id="stopMusicBtn" title="Berhenti">■</button>
+    <span class="audio-status" id="audioStatus">Off</span>
+  </div>
+</header>
+
+<!-- File MP3 diletakkan dalam folder audio di samping file HTML -->
+<audio id="backgroundMusic" loop preload="none"></audio>
+
+<main>
+<section class="hero"><h1>Halo, Selamat Hari Ini 🌸</h1><p>Mari sejenak lepaskan ketegangan tubuh dan pikiran Anda. Pilih metode relaksasi di bawah ini yang paling nyaman untuk Anda lakukan saat ini. Semua aktivitas dirancang lembut dan terapeutik.</p></section>
+<nav class="tabs-bar" aria-label="Metode Relaksasi">
+  <button type="button" class="tab-btn active" data-tab="benson">⚡ Terapi Benson</button>
+  <button type="button" class="tab-btn" data-tab="bubble">✨ Taman Gelembung</button>
+  <button type="button" class="tab-btn" data-tab="sand">✏️ Pasir Kosmik</button>
+  <button type="button" class="tab-btn" data-tab="benefits">📖 Manfaat Klinis</button>
+</nav>
+
+<div id="bensonView" class="grid-main">
+<aside class="card">
+  <div class="section-title"><span class="section-icon">〰</span><span>Konfigurasi Terapi</span></div>
+  <div class="step-label">1. Pilih Kata Fokus / Doa Anda</div>
+  <p class="step-hint">Kata yang diucapkan dalam hati setiap mengembuskan napas demi menenangkan pikiran.</p>
+  <div class="words">
+    <button class="word-btn active" data-word="Tenang">Tenang</button><button class="word-btn" data-word="Sembuh">Sembuh</button>
+    <button class="word-btn" data-word="Damai">Damai</button><button class="word-btn" data-word="Alhamdulillah">Alhamdulillah</button>
+    <button class="word-btn" data-word="Astaghfirullah">Astaghfirullah</button><button class="word-btn" data-word="Om Shanti">Om Shanti</button>
+  </div>
+  <input type="text" id="customWord" class="custom-input" placeholder="Tulis kata fokus kustom Anda...">
+  <div class="step-label">2. Durasi Sesi</div>
+  <div class="durations">
+    <button class="dur-btn active" data-seconds="60">1 Menit</button>
+    <button class="dur-btn" data-seconds="180">3 Menit</button>
+    <button class="dur-btn" data-seconds="300">5 Menit</button>
+    <button class="dur-btn" data-seconds="600">10 Menit</button>
+</div>
+  <div class="steps"><strong>💡 Langkah Dasar Benson:</strong><ol><li>Duduk santai &amp; kendurkan seluruh otot tubuh.</li><li>Pejamkan mata dan bernapas teratur.</li><li>Ucapkan kata fokus dalam hati saat mengembuskan napas.</li></ol></div>
+</aside>
+<section class="card start-box">
+  <div id="introStage" style="display:flex;flex-direction:column;align-items:center"><div class="breath-circle idle-smile" id="idleSmile">☺</div><h2 id="introTitle">Siap Memulai Terapi?</h2><p class="intro-desc" id="introDesc">Pastikan Anda berada dalam posisi duduk atau berbaring yang sangat nyaman. Tarik napas lembut beberapa kali sebelum mulai.</p><button class="btn-start" id="startBtn">▷ Mulai Terapi Benson</button></div>
+  <div id="muscleStage"><h2 class="muscle-title">Tahap 1: Relaksasi Otot Tubuh</h2><div class="muscle-box"><strong>Silakan kendurkan otot tubuh Anda berurutan:</strong><ul><li>Otot kaki &amp; betis... biarkan rileks.</li><li>Otot perut &amp; dada... lemaskan sepenuhnya.</li><li>Bahu, leher &amp; otot wajah... lepaskan seluruh ketegangan.</li></ul></div><p class="muscle-note">Ambil posisi paling nyaman, lalu tekan tombol di bawah untuk memulai pernapasan.</p><button class="btn-start" id="toBreathBtn">Lanjutkan ke Pernapasan ▷</button></div>
+  <div id="breathStage"><div class="timer-text" id="timerText">01:00</div><div class="focus-sub" id="focusSub">Fokus kata: <strong id="focusWordLabel">"Tenang"</strong></div><div class="breath-circle" id="breathCircle">Tarik Napas</div><p class="breath-caption" id="breathCaption">Tarik napas dalam-dalam secara perlahan...</p><button class="btn-stop" id="stopBtn">Hentikan Terapi</button></div>
+</section>
+</div>
+
+<div id="bubbleView" class="grid-main">
+<aside class="card"><div class="section-title"><span>✦ Taman Gelembung Tenang</span></div><p class="step-hint">Game motorik halus yang menenangkan. Pecahkan gelembung-gelembung pastel yang mengapung lambat di layar. Tidak ada batas waktu, tidak ada sistem kalah. Hanya Anda, gelembung, dan musik kedamaian.</p>
+<div class="controls-box"><div class="score-row"><span>Gelembung Dipecahkan:</span><span class="score-value" id="popScore">0</span></div><div class="slider-group"><label for="sizeSlider">Ukuran Gelembung:</label><input type="range" id="sizeSlider" min="22" max="58" value="38"></div><div class="slider-group"><label for="speedSlider">Kecepatan Naik:</label><input type="range" id="speedSlider" min="0.4" max="2.6" step="0.2" value="1"></div></div>
+<div class="bubble-actions"><button class="btn-reset" id="resetBubbleBtn">Reset Skor</button><button class="btn-super" id="superBubbleBtn">Luncurkan Gelembung Super</button></div></aside>
+<section class="canvas-wrapper" id="bubbleCanvasBox"><canvas id="bubbleCanvas"></canvas><div class="canvas-hint">💡 Sentuh atau klik gelembung untuk memecahkannya dengan suara santai</div></section>
+</div>
+
+<div id="sandView" class="grid-main">
+<aside class="card"><div class="section-title"><span>✎ Pasir Kosmik Kreatif</span></div><p class="step-hint">Ekspresikan emosi dan alirkan pikiran Anda melalui goresan pasir bintang. Gerakkan kursor atau jari Anda untuk merajut pola partikel bercahaya yang menenangkan.</p>
+<div class="controls-box"><div class="color-row"><label for="sandColor">Warna Pasir:</label><input type="color" id="sandColor" value="#38bdf8"></div><div class="slider-group"><label for="particleSizeSlider">Ukuran Partikel:</label><input type="range" id="particleSizeSlider" min="2" max="9" step=".5" value="4.5"></div><div class="slider-group"><label for="spreadSlider">Daya Sebar / Gravitasi:</label><input type="range" id="spreadSlider" min=".4" max="3" step=".2" value="1.5"></div></div>
+<button class="btn-clear" id="clearSandBtn">Bersihkan Kanvas</button></aside>
+<section class="canvas-wrapper" id="sandCanvasBox"><canvas id="sandCanvas"></canvas><div class="canvas-hint">✦ Usap atau gerakkan kursor untuk melukis pasir bercahaya</div></section>
+</div>
+
+<section id="benefitsView" class="card">
+<div class="benefits-heading"><span>♡</span><span>Manfaat Klinis &amp; Terapi Relaksasi Benson</span></div>
+<p class="benefits-intro">Terapi Relaksasi Benson adalah metode relaksasi non-farmakologis yang dikembangkan oleh Dr. Herbert Benson dari Universitas Harvard. Metode ini menyempurnakan teknik relaksasi napas dalam dengan menambahkan unsur keyakinan atau kata fokus yang dianut oleh pasien.</p>
+<div class="benefits-grid">
+<div class="benefit-box benefit-green"><h3>☺ Meredakan Kecemasan &amp; Nyeri</h3><p>Merangsang saraf parasimpatis untuk menurunkan sekresi hormon kortisol dan epinefrin, sehingga mempercepat pemulihan fisik dan meredakan rasa nyeri setelah operasi atau selama perawatan medis.</p></div>
+<div class="benefit-box benefit-blue"><h3>⌄ Menurunkan Tekanan Darah</h3><p>Dengan pernapasan ritmis dan pikiran yang tenang, pembuluh darah menjadi lebih elastis (vasodilatasi) sehingga menurunkan beban kerja jantung dan menstabilkan denyut nadi.</p></div>
+<div class="benefit-box benefit-purple"><h3>🌙 Meningkatkan Kualitas Tidur</h3><p>Sangat disarankan dilakukan 10-15 menit sebelum tidur malam untuk membantu tubuh memasuki kondisi relaksasi dan mempersiapkan tidur.</p></div>
+<div class="benefit-box benefit-mint"><h3>💧 Aman &amp; Tanpa Efek Samping</h3><p>Metode ini dapat dipadukan dengan pengobatan medis utama dan memberi pasien kontrol mandiri atas kenyamanan tubuh mereka.</p></div>
+</div>
+<div class="quote-banner">"Terapi Benson didasarkan pada kekuatan 'Respons Relaksasi', sebuah kondisi relaksasi fisik mendalam yang tidak hanya merilekskan otot, tetapi juga memperbarui energi mental pasien di sela-sela perawatan."<div class="quote-author">— Dr. Herbert Benson</div></div>
+</section>
+</main>
+
+<footer class="footer">
+    <div class="footer-left">
+        <div>
+            © 2026 <strong>NadiTenang</strong> oleh
+            <strong>RorEvAl</strong> —
+            Asisten Relaksasi &amp; Terapi Pasien Mandiri
+        </div>
+
+        <div class="footer-tagline">
+            Dirancang untuk kenyamanan, ketenangan,
+            dan pemulihan kesehatan Anda.
+        </div>
+    </div>
+
+    <div class="footer-right">
+        <a href="#panduan-medis">Panduan Medis</a>
+        <a href="#bantuan">Bantuan</a>
+    </div>
+</footer>
+<script>
+// ================= SUARA LATAR: 3 FILE MP3 =================
+const backgroundMusic=document.getElementById("backgroundMusic");
+const musicSelect=document.getElementById("musicSelect");
+const playMusicBtn=document.getElementById("playMusicBtn");
+const pauseMusicBtn=document.getElementById("pauseMusicBtn");
+const stopMusicBtn=document.getElementById("stopMusicBtn");
+const audioStatus=document.getElementById("audioStatus");
+
+const musicTracks = {
+  "meditasi": "audio/5 Minute Meditation Music - with Earth Resonance Frequency for Deeper Relaxation.mp3",
+
+  "piano-hujan": "audio/5 Minutes Relaxing Piano Music with Rain Sound Sleep Music, Meditation Music.mp3",
+
+  "calm-down": "audio/5 Minute Calm Down - Relaxing Music for Panic Attacks.mp3",
+
+  "morning-rain": "audio/🌧️ Morning Rain & Birds Chirping Relaxing Nature Sounds for Calm & Focus 🌿.mp3",
+
+  "growing-quietly": "audio/Growing Quietly – A Gentle Piano Piece for New Beginnings Peaceful & Relaxing Music.mp3",
+
+  "winding-down-sleep": "audio/winding-down-sleep.mp3",
+
+  "morning-light-forest": "audio/Where the Morning Light Finds the Forest Piano & Violin Duet.mp3"
+};
+
+backgroundMusic.volume=.35;
+playMusicBtn.addEventListener("click",async()=>{
+  try{
+    const path=musicTracks[musicSelect.value];
+    if(backgroundMusic.dataset.track!==path){
+      backgroundMusic.pause();backgroundMusic.src=path;backgroundMusic.dataset.track=path;backgroundMusic.load();
+    }
+    await backgroundMusic.play();
+    audioStatus.textContent="Playing";
+    playMusicBtn.classList.add("active");pauseMusicBtn.classList.remove("active");stopMusicBtn.classList.remove("active");
+  }catch(error){audioStatus.textContent="File tidak ditemukan";console.error("Audio error:",error);}
+});
+pauseMusicBtn.addEventListener("click",()=>{
+  backgroundMusic.pause();audioStatus.textContent="Paused";
+  playMusicBtn.classList.remove("active");pauseMusicBtn.classList.add("active");
+});
+stopMusicBtn.addEventListener("click",()=>{
+  backgroundMusic.pause();backgroundMusic.currentTime=0;audioStatus.textContent="Off";
+  playMusicBtn.classList.remove("active");pauseMusicBtn.classList.remove("active");stopMusicBtn.classList.add("active");
+});
+musicSelect.addEventListener("change",()=>{
+  backgroundMusic.pause();backgroundMusic.currentTime=0;backgroundMusic.removeAttribute("src");backgroundMusic.dataset.track="";
+  audioStatus.textContent="Lagu dipilih";
+  playMusicBtn.classList.remove("active");pauseMusicBtn.classList.remove("active");stopMusicBtn.classList.remove("active");
+});
+backgroundMusic.addEventListener("error",()=>{audioStatus.textContent="File tidak ditemukan";});
+
+// ================= SUARA GELEMBUNG =================
+let audioCtx;
+function playPopSound(isSuper=false){
+  try{
+    const C=window.AudioContext||window.webkitAudioContext;
+    audioCtx=audioCtx||new C();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    const notes=[523.25,587.33,659.25,783.99,880];
+    const freq=isSuper?440:notes[Math.floor(Math.random()*notes.length)];
+    const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+    osc.type="sine";osc.frequency.setValueAtTime(freq,audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(freq*1.35,audioCtx.currentTime+.18);
+    gain.gain.setValueAtTime(.001,audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(isSuper?.08:.05,audioCtx.currentTime+.03);
+    gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.45);
+    osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.48);
+  }catch(e){}
+}
+
+// ================= TERAPI BENSON =================
+const wordButtons=document.querySelectorAll(".word-btn"),customWordInput=document.getElementById("customWord"),durButtons=document.querySelectorAll(".dur-btn");
+const introStage=document.getElementById("introStage"),muscleStage=document.getElementById("muscleStage"),breathStage=document.getElementById("breathStage");
+const startBtn=document.getElementById("startBtn"),toBreathBtn=document.getElementById("toBreathBtn"),stopBtn=document.getElementById("stopBtn");
+const introTitle=document.getElementById("introTitle"),introDesc=document.getElementById("introDesc"),timerText=document.getElementById("timerText"),focusSub=document.getElementById("focusSub"),focusWordLabel=document.getElementById("focusWordLabel"),breathCircle=document.getElementById("breathCircle"),breathCaption=document.getElementById("breathCaption");
+let selectedWord="Tenang",selectedSeconds=60,remainingSeconds=60,countdownTimer=null,breathTimer=null;
+wordButtons.forEach(btn=>btn.addEventListener("click",()=>{
+  wordButtons.forEach(b=>b.classList.remove("active"));btn.classList.add("active");selectedWord=btn.dataset.word;customWordInput.value="";
+}));
+customWordInput.addEventListener("input",()=>{
+  const val=customWordInput.value.trim();
+  if(val){wordButtons.forEach(b=>b.classList.remove("active"));selectedWord=val;}
+  else{const active=document.querySelector(".word-btn.active");selectedWord=active?active.dataset.word:"Tenang";}
+});
+durButtons.forEach(btn=>btn.addEventListener("click",()=>{
+  durButtons.forEach(b=>b.classList.remove("active"));btn.classList.add("active");selectedSeconds=parseInt(btn.dataset.seconds,10);
+}));
+function formatTime(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");}
+function openMuscleStage(){clearInterval(countdownTimer);clearInterval(breathTimer);introStage.style.display="none";breathStage.style.display="none";muscleStage.style.display="block";}
+function startBreathStage(){
+  clearInterval(countdownTimer);clearInterval(breathTimer);muscleStage.style.display="none";introStage.style.display="none";breathStage.style.display="flex";
+  remainingSeconds=selectedSeconds;timerText.style.display="block";focusSub.style.display="block";timerText.textContent=formatTime(remainingSeconds);focusWordLabel.textContent='"'+selectedWord+'"';
+  let inhale=true;
+  const cycle=()=>{
+    if(inhale){breathCircle.classList.remove("exhale");breathCircle.classList.add("inhale");breathCircle.textContent="Tarik Napas";breathCaption.textContent="Tarik napas dalam-dalam secara perlahan...";}
+    else{breathCircle.classList.remove("inhale");breathCircle.classList.add("exhale");breathCircle.textContent="Hembuskan";breathCaption.textContent='Hembuskan perlahan sambil mengucapkan "'+selectedWord+'" dalam hati...';}
+    inhale=!inhale;
+  };
+  cycle();breathTimer=setInterval(cycle,4000);
+  countdownTimer=setInterval(()=>{remainingSeconds--;timerText.textContent=formatTime(remainingSeconds);if(remainingSeconds<=0)resetBensonToIntro(true);},1000);
+}
+function resetBensonToIntro(done=false){
+  clearInterval(countdownTimer);clearInterval(breathTimer);breathCircle.classList.remove("inhale","exhale");
+  muscleStage.style.display="none";breathStage.style.display="none";introStage.style.display="flex";
+  introTitle.textContent=done?"Sesi Terapi Selesai 🌸":"Siap Memulai Terapi?";
+  introDesc.textContent=done?"Buka mata perlahan dan nikmati rasa tenang pada tubuh Anda.":"Pastikan Anda berada dalam posisi duduk atau berbaring yang sangat nyaman. Tarik napas lembut beberapa kali sebelum mulai.";
+}
+startBtn.addEventListener("click",openMuscleStage);toBreathBtn.addEventListener("click",startBreathStage);stopBtn.addEventListener("click",()=>resetBensonToIntro(false));
+
+// ================= TAMAN GELEMBUNG =================
+const bubbleCanvasBox=document.getElementById("bubbleCanvasBox"),bubbleCanvas=document.getElementById("bubbleCanvas"),bCtx=bubbleCanvas.getContext("2d"),popScoreEl=document.getElementById("popScore"),sizeSlider=document.getElementById("sizeSlider"),speedSlider=document.getElementById("speedSlider");
+let popScore=0,bubbles=[],bubbleParticles=[],bubbleAnimId=null;
+const pastelColors=[{fill:"rgba(45,212,191,.42)",stroke:"rgba(94,234,212,.78)"},{fill:"rgba(192,132,252,.42)",stroke:"rgba(216,180,254,.78)"},{fill:"rgba(244,114,182,.42)",stroke:"rgba(249,168,212,.78)"},{fill:"rgba(56,189,248,.42)",stroke:"rgba(125,211,252,.78)"}];
+function resizeBubbleCanvas(){bubbleCanvas.width=bubbleCanvasBox.clientWidth;bubbleCanvas.height=bubbleCanvasBox.clientHeight;}
+function createBubble(superBubble=false){
+  const base=parseFloat(sizeSlider.value),r=superBubble?base*1.9:base*(.75+Math.random()*.5),color=pastelColors[Math.floor(Math.random()*pastelColors.length)];
+  return{x:r+Math.random()*Math.max(40,bubbleCanvas.width-r*2),y:bubbleCanvas.height+r+Math.random()*60,r,speedOffset:.7+Math.random()*.6,swayOffset:Math.random()*Math.PI*2,color,isSuper:superBubble};
+}
+function initBubbles(){resizeBubbleCanvas();bubbles=[];for(let i=0;i<9;i++){const b=createBubble();b.y=Math.random()*bubbleCanvas.height;bubbles.push(b);}}
+function spawnBubbleParticles(x,y){for(let i=0;i<12;i++){const a=Math.PI*2*i/12,s=1.2+Math.random()*2.2;bubbleParticles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,alpha:1});}}
+function updateAndDrawBubbles(){
+  bCtx.clearRect(0,0,bubbleCanvas.width,bubbleCanvas.height);const speed=parseFloat(speedSlider.value);
+  while(bubbles.length<9)bubbles.push(createBubble());
+  for(let i=bubbles.length-1;i>=0;i--){
+    const b=bubbles[i];b.y-=speed*b.speedOffset;b.swayOffset+=.02;b.x+=Math.sin(b.swayOffset)*.4;
+    if(b.y+b.r< -10){bubbles.splice(i,1);continue;}
+    bCtx.beginPath();bCtx.arc(b.x,b.y,b.r,0,Math.PI*2);bCtx.fillStyle=b.color.fill;bCtx.fill();bCtx.lineWidth=b.isSuper?2.5:1.5;bCtx.strokeStyle=b.color.stroke;bCtx.stroke();
+    bCtx.beginPath();bCtx.arc(b.x-b.r*.32,b.y-b.r*.32,b.r*.2,0,Math.PI*2);bCtx.fillStyle="rgba(255,255,255,.55)";bCtx.fill();
+  }
+  for(let i=bubbleParticles.length-1;i>=0;i--){
+    const p=bubbleParticles[i];p.x+=p.vx;p.y+=p.vy;p.alpha-=.03;if(p.alpha<=0){bubbleParticles.splice(i,1);continue;}
+    bCtx.beginPath();bCtx.arc(p.x,p.y,3.5,0,Math.PI*2);bCtx.fillStyle="rgba(255,255,255,"+p.alpha+")";bCtx.fill();
+  }
+  bubbleAnimId=requestAnimationFrame(updateAndDrawBubbles);
+}
+bubbleCanvas.addEventListener("click",e=>{
+  const r=bubbleCanvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  for(let i=bubbles.length-1;i>=0;i--){const b=bubbles[i];if(Math.hypot(x-b.x,y-b.y)<=b.r+6){popScore+=b.isSuper?5:1;popScoreEl.textContent=popScore;playPopSound(b.isSuper);spawnBubbleParticles(b.x,b.y);bubbles.splice(i,1);break;}}
+});
+document.getElementById("resetBubbleBtn").addEventListener("click",()=>{popScore=0;popScoreEl.textContent="0";});
+document.getElementById("superBubbleBtn").addEventListener("click",()=>bubbles.push(createBubble(true)));
+
+// ================= PASIR KOSMIK =================
+const sandCanvasBox=document.getElementById("sandCanvasBox"),sandCanvas=document.getElementById("sandCanvas"),sCtx=sandCanvas.getContext("2d"),sandColorInput=document.getElementById("sandColor"),particleSizeSlider=document.getElementById("particleSizeSlider"),spreadSlider=document.getElementById("spreadSlider");
+let sandParticles=[],sandAnimId=null,isDrawingSand=false;
+function resizeSandCanvas(){sandCanvas.width=sandCanvasBox.clientWidth;sandCanvas.height=sandCanvasBox.clientHeight;}
+function hexToRgb(hex){const n=parseInt(hex.replace("#",""),16);return{r:(n>>16)&255,g:(n>>8)&255,b:n&255};}
+function emitSand(clientX,clientY,count=7){
+  const rect=sandCanvas.getBoundingClientRect(),x=clientX-rect.left,y=clientY-rect.top,spread=parseFloat(spreadSlider.value),radius=parseFloat(particleSizeSlider.value),rgb=hexToRgb(sandColorInput.value);
+  for(let i=0;i<count;i++)sandParticles.push({x:x+(Math.random()-.5)*14,y:y+(Math.random()-.5)*14,vx:(Math.random()-.5)*2.2*spread,vy:(Math.random()-1.1)*1.6*spread,gravity:.04*spread,r:radius*(.65+Math.random()*.6),alpha:.95,decay:.004+Math.random()*.005,rgb});
+}
+function updateAndDrawSand(){
+  sCtx.clearRect(0,0,sandCanvas.width,sandCanvas.height);
+  for(let i=sandParticles.length-1;i>=0;i--){
+    const p=sandParticles[i];p.vy+=p.gravity;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.alpha-=p.decay;
+    if(p.y+p.r>=sandCanvas.height){p.y=sandCanvas.height-p.r;p.vy*=-.25;p.vx*=.85;}
+    if(p.alpha<=0){sandParticles.splice(i,1);continue;}
+    sCtx.save();sCtx.beginPath();sCtx.arc(p.x,p.y,p.r,0,Math.PI*2);sCtx.fillStyle="rgba("+p.rgb.r+","+p.rgb.g+","+p.rgb.b+","+p.alpha+")";sCtx.shadowColor="rgba("+p.rgb.r+","+p.rgb.g+","+p.rgb.b+",.85)";sCtx.shadowBlur=10;sCtx.fill();sCtx.restore();
+  }
+  sandAnimId=requestAnimationFrame(updateAndDrawSand);
+}
+sandCanvas.addEventListener("pointerdown",e=>{isDrawingSand=true;emitSand(e.clientX,e.clientY,12);});
+sandCanvas.addEventListener("pointermove",e=>{if(isDrawingSand)emitSand(e.clientX,e.clientY,9);});
+window.addEventListener("pointerup",()=>{isDrawingSand=false;});
+document.getElementById("clearSandBtn").addEventListener("click",()=>{sandParticles=[];sCtx.clearRect(0,0,sandCanvas.width,sandCanvas.height);});
+
+// ================= NAVIGASI TAB =================
+const tabButtons=document.querySelectorAll(".tab-btn"),bensonView=document.getElementById("bensonView"),bubbleView=document.getElementById("bubbleView"),sandView=document.getElementById("sandView"),benefitsView=document.getElementById("benefitsView");
+function stopAllCanvasLoops(){if(bubbleAnimId){cancelAnimationFrame(bubbleAnimId);bubbleAnimId=null;}if(sandAnimId){cancelAnimationFrame(sandAnimId);sandAnimId=null;}}
+tabButtons.forEach(btn=>btn.addEventListener("click",()=>{
+  tabButtons.forEach(b=>b.classList.remove("active"));btn.classList.add("active");
+  const tab=btn.dataset.tab;bensonView.style.display="none";bubbleView.style.display="none";sandView.style.display="none";benefitsView.style.display="none";stopAllCanvasLoops();
+  if(tab==="benson"){bensonView.style.display="grid";}
+  else if(tab==="bubble"){resetBensonToIntro(false);bubbleView.style.display="grid";if(!bubbles.length)initBubbles();else resizeBubbleCanvas();updateAndDrawBubbles();}
+  else if(tab==="sand"){resetBensonToIntro(false);sandView.style.display="grid";resizeSandCanvas();updateAndDrawSand();}
+  else if(tab==="benefits"){resetBensonToIntro(false);benefitsView.style.display="block";}
+}));
+</script>
+</body>
+</html>
